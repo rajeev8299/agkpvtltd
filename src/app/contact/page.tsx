@@ -122,8 +122,8 @@ export default async function ContactPage({
                 id="whatsapp"
                 className={
                   highlightWhatsapp
-                    ? "rounded-lg border-2 border-black bg-cream-100 p-5"
-                    : "rounded-lg border border-line bg-cream-100 p-5"
+                    ? "scroll-mt-24 rounded-lg border-2 border-black bg-cream-100 p-5"
+                    : "scroll-mt-24 rounded-lg border border-line bg-cream-100 p-5"
                 }
               >
                 <div className="flex items-center gap-2 font-serif text-lg font-bold text-black mb-1">

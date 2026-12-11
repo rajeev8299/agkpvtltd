@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { SmoothLink } from "@/components/navigation/smooth-link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronDown,
@@ -98,7 +98,7 @@ export function SiteHeader({
         )}
       >
         <div className="agk-container flex h-16 sm:h-[72px] lg:h-20 items-center justify-between gap-2 sm:gap-4">
-          <Link
+          <SmoothLink
             href="/"
             className={cn(
               "font-sans text-xl sm:text-2xl font-bold tracking-[0.16em] uppercase transition-colors shrink-0",
@@ -106,14 +106,14 @@ export function SiteHeader({
             )}
           >
             {companyName}
-          </Link>
+          </SmoothLink>
 
           {/* Desktop Navigation — zero duplicate links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center lg:gap-3.5 xl:gap-6 min-w-0"
           >
-            <Link
+            <SmoothLink
               href="/"
               className={cn(
                 "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
@@ -127,7 +127,7 @@ export function SiteHeader({
               )}
             >
               Home
-            </Link>
+            </SmoothLink>
 
             {/* About Us Dropdown */}
             <div
@@ -136,7 +136,7 @@ export function SiteHeader({
               onMouseLeave={() => setOpenMenu(null)}
             >
               <div className="inline-flex items-center gap-0.5">
-                <Link
+                <SmoothLink
                   href="/about"
                   className={cn(
                     "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
@@ -154,7 +154,7 @@ export function SiteHeader({
                   )}
                 >
                   About Us
-                </Link>
+                </SmoothLink>
                 <button
                   type="button"
                   aria-label="Toggle About Us menu"
@@ -171,7 +171,7 @@ export function SiteHeader({
               {openMenu === "about" && (
                 <div className="absolute left-0 top-full w-56 rounded-lg border border-line bg-white py-2 shadow-xl">
                   {ABOUT_DROPDOWN.map((item) => (
-                    <Link
+                    <SmoothLink
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenMenu(null)}
@@ -183,7 +183,7 @@ export function SiteHeader({
                       )}
                     >
                       {item.label}
-                    </Link>
+                    </SmoothLink>
                   ))}
                 </div>
               )}
@@ -196,7 +196,7 @@ export function SiteHeader({
               onMouseLeave={() => setOpenMenu(null)}
             >
               <div className="inline-flex items-center gap-0.5">
-                <Link
+                <SmoothLink
                   href="/projects/ongoing"
                   className={cn(
                     "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
@@ -212,7 +212,7 @@ export function SiteHeader({
                   )}
                 >
                   Ongoing Projects
-                </Link>
+                </SmoothLink>
                 <button
                   type="button"
                   aria-label="Toggle more project views"
@@ -229,7 +229,7 @@ export function SiteHeader({
               {openMenu === "projects" && (
                 <div className="absolute left-0 top-full w-52 rounded-lg border border-line bg-white py-2 shadow-xl">
                   {PROJECTS_DROPDOWN.map((item) => (
-                    <Link
+                    <SmoothLink
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenMenu(null)}
@@ -241,13 +241,13 @@ export function SiteHeader({
                       )}
                     >
                       {item.label}
-                    </Link>
+                    </SmoothLink>
                   ))}
                 </div>
               )}
             </div>
 
-            <Link
+            <SmoothLink
               href="/projects/upcoming"
               className={cn(
                 "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
@@ -261,9 +261,9 @@ export function SiteHeader({
               )}
             >
               Upcoming Projects
-            </Link>
+            </SmoothLink>
 
-            <Link
+            <SmoothLink
               href="/projects/residential"
               className={cn(
                 "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
@@ -277,9 +277,9 @@ export function SiteHeader({
               )}
             >
               Residential
-            </Link>
+            </SmoothLink>
 
-            <Link
+            <SmoothLink
               href="/projects/commercial"
               className={cn(
                 "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
@@ -293,7 +293,7 @@ export function SiteHeader({
               )}
             >
               Commercial
-            </Link>
+            </SmoothLink>
           </nav>
 
           {/* Header Utility & Primary CTA (single Contact/Enquire Now CTA) */}
@@ -330,7 +330,7 @@ export function SiteHeader({
                 <span className="hidden xl:inline">WhatsApp</span>
               </a>
             ) : (
-              <Link
+              <SmoothLink
                 href="/contact?channel=whatsapp#whatsapp"
                 aria-label="WhatsApp Enquiry"
                 title="WhatsApp Concierge"
@@ -343,11 +343,11 @@ export function SiteHeader({
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span className="hidden xl:inline">WhatsApp</span>
-              </Link>
+              </SmoothLink>
             )}
 
             {userRole === "ADMIN" && (
-              <Link
+              <SmoothLink
                 href="/admin"
                 className={cn(
                   "hidden md:inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-xs font-semibold transition-colors",
@@ -358,11 +358,11 @@ export function SiteHeader({
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Admin
-              </Link>
+              </SmoothLink>
             )}
 
             {userRole === "CUSTOMER" && (
-              <Link
+              <SmoothLink
                 href="/portal"
                 className={cn(
                   "hidden md:inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-xs font-semibold transition-colors",
@@ -373,7 +373,7 @@ export function SiteHeader({
               >
                 <UserCircle2 className="h-3.5 w-3.5" />
                 Portal
-              </Link>
+              </SmoothLink>
             )}
 
             <Button
@@ -384,7 +384,7 @@ export function SiteHeader({
                 !scrolled && "bg-white text-black border-white hover:bg-[#f1f1f1]"
               )}
             >
-              <Link href="/contact">Contact / Enquire</Link>
+              <SmoothLink href="/contact">Contact / Enquire</SmoothLink>
             </Button>
 
             <button
@@ -420,7 +420,7 @@ export function SiteHeader({
                 { label: "Sustainability", href: "/sustainability" },
                 { label: "Insights & News", href: "/blog" },
               ].map((item) => (
-                <Link
+                <SmoothLink
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuPath(null)}
@@ -430,38 +430,38 @@ export function SiteHeader({
                   )}
                 >
                   {item.label}
-                </Link>
+                </SmoothLink>
               ))}
               {userRole === "ADMIN" ? (
-                <Link
+                <SmoothLink
                   href="/admin"
                   onClick={() => setMobileMenuPath(null)}
                   className="border-b border-line py-3 text-sm font-semibold text-black"
                 >
                   Admin Dashboard
-                </Link>
+                </SmoothLink>
               ) : userRole === "CUSTOMER" ? (
-                <Link
+                <SmoothLink
                   href="/portal"
                   onClick={() => setMobileMenuPath(null)}
                   className="border-b border-line py-3 text-sm font-semibold text-black"
                 >
                   Client Portal
-                </Link>
+                </SmoothLink>
               ) : (
-                <Link
+                <SmoothLink
                   href="/login"
                   onClick={() => setMobileMenuPath(null)}
                   className="border-b border-line py-3 text-sm font-medium text-ink-500"
                 >
                   Portal Sign In
-                </Link>
+                </SmoothLink>
               )}
               <div className="pt-4 sm:hidden">
                 <Button asChild className="w-full">
-                  <Link href="/contact" onClick={() => setMobileMenuPath(null)}>
+                  <SmoothLink href="/contact" onClick={() => setMobileMenuPath(null)}>
                     Contact / Enquire Now
-                  </Link>
+                  </SmoothLink>
                 </Button>
               </div>
             </div>
@@ -508,27 +508,27 @@ export function SiteHeader({
             </form>
             <div className="mt-4 flex flex-wrap gap-3 text-xs text-ink-500">
               <span>Quick links:</span>
-              <Link
+              <SmoothLink
                 href="/projects/ongoing"
                 onClick={() => setSearchOpen(false)}
                 className="font-medium text-black hover:underline"
               >
                 Ongoing
-              </Link>
-              <Link
+              </SmoothLink>
+              <SmoothLink
                 href="/projects/residential"
                 onClick={() => setSearchOpen(false)}
                 className="font-medium text-black hover:underline"
               >
                 Residential
-              </Link>
-              <Link
+              </SmoothLink>
+              <SmoothLink
                 href="/projects/commercial"
                 onClick={() => setSearchOpen(false)}
                 className="font-medium text-black hover:underline"
               >
                 Commercial
-              </Link>
+              </SmoothLink>
             </div>
           </div>
         </div>

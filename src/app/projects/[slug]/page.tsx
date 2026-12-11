@@ -23,6 +23,7 @@ import {
 } from "@/lib/data";
 import { buildWhatsAppUrl, formatCurrency, getSiteUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/card";
+import { SmoothLink } from "@/components/navigation/smooth-link";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ProjectCard } from "@/components/projects/project-card";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
@@ -170,13 +171,13 @@ export default async function ProjectDetailPage({
                   Download Brochure
                 </a>
               ) : (
-                <a
+                <SmoothLink
                   href="#project-enquiry"
                   className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-xs font-semibold uppercase tracking-wider text-black hover:bg-[#f1f1f1] transition-colors"
                 >
                   <FileText className="h-4 w-4" />
                   Request Brochure
-                </a>
+                </SmoothLink>
               )}
             </div>
           </div>
@@ -449,7 +450,7 @@ export default async function ProjectDetailPage({
           </div>
 
           {/* Right 4 Columns — Sticky Enquiry Box */}
-          <aside id="project-enquiry" className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <aside id="project-enquiry" className="scroll-mt-24 lg:col-span-4 lg:sticky lg:top-24 space-y-6">
             <div className="rounded-lg border border-line bg-cream-100 p-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-500">
                 <CalendarClock className="h-4 w-4 text-black" />

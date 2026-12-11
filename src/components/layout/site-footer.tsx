@@ -1,6 +1,5 @@
-import Link from "next/link";
+import { SmoothLink } from "@/components/navigation/smooth-link";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
-import { VERIFIED_OFFICES } from "@/lib/baseline-data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 interface SiteFooterProps {
@@ -21,14 +20,14 @@ export function SiteFooter({ settings }: SiteFooterProps) {
   return (
     <footer className="bg-black text-white pt-16 border-t border-white/15">
       <div className="agk-container">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-12 border-b border-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-12 border-b border-white/15">
           <div className="min-w-0">
-            <Link
+            <SmoothLink
               href="/"
               className="font-sans text-2xl font-bold tracking-[0.16em] text-white uppercase inline-block mb-4"
             >
               {companyName}
-            </Link>
+            </SmoothLink>
             <p className="text-sm text-[#a3a3a3] leading-relaxed max-w-xs mb-5">
               {tagline}. Shaping skylines and securing legacies globally since{" "}
               {settings.company_founded || "1994"}.
@@ -68,57 +67,35 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-[#d4d4d4]">
               <li>
-                <Link href="/projects/ongoing" className="hover:text-white transition-colors">
+                <SmoothLink href="/projects/ongoing" className="hover:text-white transition-colors">
                   Ongoing Projects
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/projects/upcoming" className="hover:text-white transition-colors">
+                <SmoothLink href="/projects/upcoming" className="hover:text-white transition-colors">
                   Upcoming Projects
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/projects/completed" className="hover:text-white transition-colors">
+                <SmoothLink href="/projects/completed" className="hover:text-white transition-colors">
                   Completed Projects
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/projects/residential" className="hover:text-white transition-colors">
+                <SmoothLink href="/projects/residential" className="hover:text-white transition-colors">
                   Residential Properties
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/projects/commercial" className="hover:text-white transition-colors">
+                <SmoothLink href="/projects/commercial" className="hover:text-white transition-colors">
                   Commercial Properties
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/portfolio" className="hover:text-white transition-colors">
+                <SmoothLink href="/portfolio" className="hover:text-white transition-colors">
                   Portfolio Gallery
-                </Link>
+                </SmoothLink>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-white mb-4">
-              Global Offices
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {VERIFIED_OFFICES.map((office) => (
-                <li key={office.id}>
-                  <Link
-                    href={`/contact?office=${office.id}`}
-                    className="group block hover:text-white transition-colors"
-                  >
-                    <span className="flex items-center gap-1.5 font-medium text-white group-hover:underline">
-                      <MapPin className="h-3.5 w-3.5 text-white/70 shrink-0" />
-                      {office.name}
-                    </span>
-                    <span className="block pl-5 text-xs text-[#a3a3a3]">{office.address}</span>
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -128,41 +105,69 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-[#d4d4d4]">
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <SmoothLink href="/" className="hover:text-white transition-colors">
+                  Home
+                </SmoothLink>
+              </li>
+              <li>
+                <SmoothLink href="/about" className="hover:text-white transition-colors">
                   About AGK
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/investment" className="hover:text-white transition-colors">
+                <SmoothLink href="/investment" className="hover:text-white transition-colors">
                   Investor Relations
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/sustainability" className="hover:text-white transition-colors">
+                <SmoothLink href="/sustainability" className="hover:text-white transition-colors">
                   Sustainability Framework
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white transition-colors">
+                <SmoothLink href="/blog" className="hover:text-white transition-colors">
                   Insights &amp; News
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                <SmoothLink href="/privacy-policy" className="hover:text-white transition-colors">
                   Privacy Policy
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/terms-of-service" className="hover:text-white transition-colors">
+                <SmoothLink href="/terms-of-service" className="hover:text-white transition-colors">
                   Terms of Service
-                </Link>
+                </SmoothLink>
               </li>
               <li>
-                <Link href="/login" className="hover:text-white transition-colors">
+                <SmoothLink href="/login" className="hover:text-white transition-colors">
                   Client &amp; Admin Portal
-                </Link>
+                </SmoothLink>
               </li>
             </ul>
+          </div>
+
+          <div className="min-w-0">
+            <h4 className="font-serif text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Address
+            </h4>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                "Maa Lakshmi Nagar, Gokul Nagar, DLW Colony, Bhullanpur, Varanasi, Bhikharipur Kala, Uttar Pradesh 221004"
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-2 text-sm text-[#d4d4d4] hover:text-white transition-colors"
+            >
+              <MapPin className="h-4 w-4 text-white/70 shrink-0 mt-0.5" />
+              <address className="not-italic leading-relaxed group-hover:underline">
+                Maa Lakshmi Nagar, Gokul Nagar,
+                <br />
+                DLW Colony, Bhullanpur, Varanasi,
+                <br />
+                Bhikharipur Kala, Uttar Pradesh 221004
+              </address>
+            </a>
           </div>
         </div>
 
@@ -170,7 +175,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           <p>
             © {new Date().getFullYear()} {companyName}. {tagline}.
           </p>
-          <p>London · Tokyo · Lisbon</p>
+          <p>Varanasi, Uttar Pradesh 221004</p>
         </div>
       </div>
     </footer>
