@@ -76,11 +76,57 @@ export async function POST(request: Request) {
     );
   }
 
+  const safeFilename = `${crypto.randomUUID()}.${matched.ext}`;
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+
   try {
+    if (blobToken) {
+      const blobRes = await fetch(
+        `https://blob.vercel-storage.com/uploads/${encodeURIComponent(safeFilename)}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${blobToken}`,
+            "x-api-version": "7",
+            "x-content-type": matched.mime,
+          },
+          body: buffer,
+        }
+      );
+
+      if (!blobRes.ok) {
+        const errText = await blobRes.text().catch(() => "");
+        console.error("Vercel Blob upload failed:", blobRes.status, errText);
+        return NextResponse.json(
+          { error: "Failed to store image in Vercel Blob storage." },
+          { status: 502 }
+        );
+      }
+
+      const blobJson = (await blobRes.json()) as { url?: string };
+      if (!blobJson.url) {
+        return NextResponse.json(
+          { error: "Vercel Blob did not return a public image URL." },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ url: blobJson.url }, { status: 201 });
+    }
+
+    if (process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          error:
+            "Direct file uploads on Vercel require BLOB_READ_WRITE_TOKEN. Configure Vercel Blob in Project Settings or paste an external HTTPS image URL.",
+        },
+        { status: 503 }
+      );
+    }
+
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadDir, { recursive: true });
 
-    const safeFilename = `${crypto.randomUUID()}.${matched.ext}`;
     const destination = path.join(uploadDir, safeFilename);
     await fs.writeFile(destination, buffer);
 
