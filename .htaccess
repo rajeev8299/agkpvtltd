@@ -1,0 +1,13 @@
+# Prevent Apache / LiteSpeed from ever serving a directory listing of the project root
+Options -Indexes
+
+# Block direct HTTP access to internal directories and sensitive files
+RedirectMatch 404 ^/(node_modules|prisma|src|scripts|adapters|tests|\.git|\.next)/
+RedirectMatch 404 ^/(\.env.*|package.*\.json|tsconfig\.json|next\.config\..*|README\.md|MIGRATION_REPORT\.md)$
+
+# If mod_proxy / mod_rewrite is enabled on Apache, forward all traffic to the Next.js Node server
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ http://127.0.0.1:3000/ [P,L]
+  RewriteRule ^(.*)$ http://127.0.0.1:3000/$1 [P,L]
+</IfModule>
