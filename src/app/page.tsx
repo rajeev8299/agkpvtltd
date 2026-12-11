@@ -10,7 +10,7 @@ import {
   getSiteSettings,
 } from "@/lib/data";
 import { HeroSearchBar } from "@/components/home/hero-search-bar";
-import { HomepageProjectsTabs } from "@/components/home/homepage-projects-tabs";
+import { OurProjectsSlider } from "@/components/home/our-projects-slider";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -20,20 +20,16 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const [
-    featuredRes,
     ongoingRes,
     upcomingRes,
-    completedRes,
     categories,
     locations,
     testimonials,
     blogs,
     settings,
   ] = await Promise.all([
-    getProjects({ featured: true, pageSize: 3 }),
-    getProjects({ status: "ONGOING", pageSize: 3 }),
-    getProjects({ status: "UPCOMING", pageSize: 3 }),
-    getProjects({ status: "COMPLETED", pageSize: 3 }),
+    getProjects({ status: "ONGOING", pageSize: 24 }),
+    getProjects({ status: "UPCOMING", pageSize: 24 }),
     getCategories(),
     getLocations(),
     getPublishedTestimonials(),
@@ -102,14 +98,12 @@ export default async function HomePage() {
         <HeroSearchBar locations={locations} categories={categories} />
       </section>
 
-      {/* 3. Signature Developments (Tabbed Showcase) */}
+      {/* 3. Our Projects (Unified Ongoing & Upcoming Slider) */}
       <section className="py-16 sm:py-24">
         <div className="agk-container">
-          <HomepageProjectsTabs
-            featured={featuredRes.items}
+          <OurProjectsSlider
             ongoing={ongoingRes.items}
             upcoming={upcomingRes.items}
-            completed={completedRes.items}
           />
         </div>
       </section>

@@ -120,6 +120,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 </SmoothLink>
               </li>
               <li>
+                <SmoothLink href="/market-growth" className="hover:text-white transition-colors">
+                  Varanasi Market Growth
+                </SmoothLink>
+              </li>
+              <li>
                 <SmoothLink href="/sustainability" className="hover:text-white transition-colors">
                   Sustainability Framework
                 </SmoothLink>

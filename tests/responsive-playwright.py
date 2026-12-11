@@ -50,6 +50,7 @@ ROUTES = [
     "/projects",
     "/projects/the-skyline-residences",
     "/investment",
+    "/market-growth",
     "/portfolio",
     "/sustainability",
     "/contact",

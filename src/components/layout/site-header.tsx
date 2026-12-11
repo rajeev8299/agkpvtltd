@@ -111,12 +111,12 @@ export function SiteHeader({
           {/* Desktop Navigation — zero duplicate links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center lg:gap-3.5 xl:gap-6 min-w-0"
+            className="hidden lg:flex items-center lg:gap-2.5 xl:gap-5 2xl:gap-6 min-w-0"
           >
             <SmoothLink
               href="/"
               className={cn(
-                "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
+                "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
                 isActive("/")
                   ? scrolled
                     ? "text-black font-semibold underline underline-offset-4"
@@ -139,7 +139,7 @@ export function SiteHeader({
                 <SmoothLink
                   href="/about"
                   className={cn(
-                    "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
+                    "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
                     isActive("/about") ||
                       isActive("/investment") ||
                       isActive("/sustainability") ||
@@ -199,7 +199,7 @@ export function SiteHeader({
                 <SmoothLink
                   href="/projects/ongoing"
                   className={cn(
-                    "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
+                    "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap py-2",
                     isActive("/projects/ongoing") ||
                       isActive("/projects/completed") ||
                       pathname === "/projects"
@@ -250,7 +250,7 @@ export function SiteHeader({
             <SmoothLink
               href="/projects/upcoming"
               className={cn(
-                "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
+                "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
                 isActive("/projects/upcoming")
                   ? scrolled
                     ? "text-black font-semibold underline underline-offset-4"
@@ -266,7 +266,7 @@ export function SiteHeader({
             <SmoothLink
               href="/projects/residential"
               className={cn(
-                "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
+                "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
                 isActive("/projects/residential")
                   ? scrolled
                     ? "text-black font-semibold underline underline-offset-4"
@@ -282,7 +282,7 @@ export function SiteHeader({
             <SmoothLink
               href="/projects/commercial"
               className={cn(
-                "lg:text-xs xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
+                "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
                 isActive("/projects/commercial")
                   ? scrolled
                     ? "text-black font-semibold underline underline-offset-4"
@@ -293,6 +293,22 @@ export function SiteHeader({
               )}
             >
               Commercial
+            </SmoothLink>
+
+            <SmoothLink
+              href="/market-growth"
+              className={cn(
+                "lg:text-[11.5px] xl:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap",
+                isActive("/market-growth")
+                  ? scrolled
+                    ? "text-black font-semibold underline underline-offset-4"
+                    : "text-white font-semibold underline underline-offset-4"
+                  : scrolled
+                  ? "text-[#333333] hover:text-black"
+                  : "text-white/75 hover:text-white"
+              )}
+            >
+              Market Growth
             </SmoothLink>
           </nav>
 
@@ -415,6 +431,7 @@ export function SiteHeader({
                 { label: "Residential Properties", href: "/projects/residential" },
                 { label: "Commercial Properties", href: "/projects/commercial" },
                 { label: "All Projects", href: "/projects" },
+                { label: "Market Growth", href: "/market-growth" },
                 { label: "Bespoke Investment", href: "/investment" },
                 { label: "Portfolio Gallery", href: "/portfolio" },
                 { label: "Sustainability", href: "/sustainability" },
